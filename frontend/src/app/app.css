@@ -1,0 +1,30 @@
+/* Styles spécifiques pour l'application principale */
+
+.container {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+/* Animation d'apparition des onglets */
+.nav-tabs {
+  animation: slideDown 0.5s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Effet sur le contenu des onglets */
+app-stations-list,
+app-carburants-list,
+app-prix-list {
+  display: block;
+  animation: fadeIn 0.5s ease;
+}

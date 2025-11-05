@@ -1,0 +1,86 @@
+<div class="card">
+  <div class="card-header text-white" [ngClass]="isEditMode ? 'bg-warning' : 'bg-success'">
+    <h5 class="mb-0">
+      {{ isEditMode ? '✏️ Modifier le prix' : '💰 Ajouter un nouveau prix' }}
+    </h5>
+  </div>
+  <div class="card-body">
+    <form (ngSubmit)="onSubmit()">
+      <!-- Station -->
+      <div class="mb-3">
+        <label for="station" class="form-label">Station *</label>
+        <select
+          class="form-select"
+          id="station"
+          [(ngModel)]="prix.station.id"
+          name="station"
+          required>
+          <option [value]="0" disabled>Sélectionnez une station</option>
+          <option *ngFor="let station of stations" [value]="station.id">
+            {{ station.nom }} - {{ station.ville }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Carburant -->
+      <div class="mb-3">
+        <label for="carburant" class="form-label">Carburant *</label>
+        <select
+          class="form-select"
+          id="carburant"
+          [(ngModel)]="prix.carburant.id"
+          name="carburant"
+          required>
+          <option [value]="0" disabled>Sélectionnez un carburant</option>
+          <option *ngFor="let carburant of carburants" [value]="carburant.id">
+            {{ carburant.type }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Prix -->
+      <div class="mb-3">
+        <label for="prix" class="form-label">Prix (DH) *</label>
+        <input
+          type="number"
+          step="0.01"
+          class="form-control"
+          id="prix"
+          [(ngModel)]="prix.prix"
+          name="prix"
+          placeholder="Ex: 12.50"
+          required
+          min="0">
+      </div>
+
+      <!-- Date -->
+      <div class="mb-3">
+        <label for="date" class="form-label">Date *</label>
+        <input
+          type="date"
+          class="form-control"
+          id="date"
+          [(ngModel)]="prix.date"
+          name="date"
+          required>
+      </div>
+
+      <!-- Boutons -->
+      <div class="d-flex gap-2">
+        <button
+          type="submit"
+          [ngClass]="isEditMode ? 'btn-warning' : 'btn-success'"
+          class="btn"
+          [disabled]="!isFormValid()">
+          {{ isEditMode ? '💾 Enregistrer' : '✅ Créer' }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="isEditMode ? cancelEdit() : resetForm()">
+          {{ isEditMode ? '❌ Annuler' : '🔄 Réinitialiser' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

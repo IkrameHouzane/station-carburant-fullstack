@@ -1,0 +1,45 @@
+<div class="container mt-4">
+  <h2 class="mb-4">⛽ Gestion des Carburants</h2>
+
+  <app-carburant-form
+    [carburantToEdit]="selectedCarburant"
+    (carburantCreated)="loadCarburants()"
+    (carburantUpdated)="loadCarburants()"
+    class="mb-4">
+  </app-carburant-form>
+
+  <h3 class="mt-4 mb-3">📋 Liste des carburants</h3>
+
+  <div *ngIf="loading" class="alert alert-info">⏳ Chargement...</div>
+
+  <div *ngIf="!loading">
+    <table class="table table-striped table-bordered table-hover">
+      <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Type</th>
+        <th>Description</th>
+        <th>Actions</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let carburant of carburants">
+        <td>{{ carburant.id }}</td>
+        <td>{{ carburant.type }}</td>
+        <td>{{ carburant.description }}</td>
+        <td>
+          <button class="btn btn-warning btn-sm me-2" (click)="editCarburant(carburant)">
+            ✏️ Modifier
+          </button>
+          <button class="btn btn-danger btn-sm" (click)="deleteCarburant(carburant.id)">
+            🗑️ Supprimer
+          </button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+    <div *ngIf="carburants.length === 0" class="alert alert-warning">📝 Aucun carburant.</div>
+  </div>
+
+  <button class="btn btn-primary mt-3" (click)="loadCarburants()">🔄 Actualiser</button>
+</div>

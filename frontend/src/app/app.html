@@ -1,0 +1,33 @@
+<nav class="navbar navbar-dark bg-primary mb-4">
+  <div class="container">
+    <span class="navbar-brand mb-0 h1">
+      ⛽ Gestion des Stations Carburant
+    </span>
+  </div>
+</nav>
+
+<div class="container">
+  <!-- Navigation par onglets -->
+  <ul class="nav nav-tabs mb-4">
+    <li class="nav-item">
+      <a class="nav-link" [class.active]="activeTab === 'stations'" (click)="activeTab = 'stations'" style="cursor: pointer;">
+        🏪 Stations
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" [class.active]="activeTab === 'carburants'" (click)="activeTab = 'carburants'" style="cursor: pointer;">
+        ⛽ Carburants
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" [class.active]="activeTab === 'prix'" (click)="activeTab = 'prix'" style="cursor: pointer;">
+        💰 Prix Journaliers
+      </a>
+    </li>
+  </ul>
+
+  <!-- Contenu selon l'onglet actif -->
+  <app-stations-list *ngIf="activeTab === 'stations'"></app-stations-list>
+  <app-carburants-list *ngIf="activeTab === 'carburants'"></app-carburants-list>
+  <app-prix-list *ngIf="activeTab === 'prix'"></app-prix-list>
+</div>

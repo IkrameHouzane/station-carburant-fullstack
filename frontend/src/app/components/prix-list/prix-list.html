@@ -1,0 +1,58 @@
+<div class="container mt-4">
+  <h2 class="mb-4">💰 Gestion des Prix Journaliers</h2>
+
+  <app-prix-form
+    [prixToEdit]="selectedPrix"
+    (prixCreated)="loadPrix()"
+    (prixUpdated)="loadPrix()"
+    class="mb-4">
+  </app-prix-form>
+
+  <h3 class="mt-4 mb-3">📋 Liste des prix</h3>
+
+  <div *ngIf="loading" class="alert alert-info">⏳ Chargement...</div>
+
+  <div *ngIf="!loading">
+    <div class="table-responsive">
+      <table class="table table-striped table-bordered table-hover">
+        <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Station</th>
+          <th>Ville</th>
+          <th>Carburant</th>
+          <th>Prix (DH)</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let prix of prixList">
+          <td>{{ prix.id }}</td>
+          <td>{{ prix.stationNom }}</td>
+          <td>{{ prix.stationVille }}</td>
+          <td>
+            <span class="badge bg-info">{{ prix.carburantType }}</span>
+          </td>
+          <td class="fw-bold">{{ prix.prix | number:'1.2-2' }} DH</td>
+          <td>{{ prix.date | date:'dd/MM/yyyy' }}</td>
+          <td>
+            <button class="btn btn-warning btn-sm me-2" (click)="editPrix(prix)">
+              ✏️ Modifier
+            </button>
+            <button class="btn btn-danger btn-sm" (click)="deletePrix(prix.id)">
+              🗑️ Supprimer
+            </button>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="prixList.length === 0" class="alert alert-warning">
+      📝 Aucun prix trouvé. Ajoutez-en un avec le formulaire ci-dessus !
+    </div>
+  </div>
+
+  <button class="btn btn-primary mt-3" (click)="loadPrix()">🔄 Actualiser</button>
+</div>

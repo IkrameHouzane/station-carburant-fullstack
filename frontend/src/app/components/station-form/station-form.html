@@ -1,0 +1,79 @@
+<div class="card">
+  <div class="card-header text-white" [ngClass]="isEditMode ? 'bg-warning' : 'bg-success'">
+    <h5 class="mb-0">
+      {{ isEditMode ? '✏️ Modifier la station' : '➕ Ajouter une nouvelle station' }}
+    </h5>
+  </div>
+  <div class="card-body">
+    <form (ngSubmit)="onSubmit()">
+      <!-- Nom -->
+      <div class="mb-3">
+        <label for="nom" class="form-label">Nom de la station *</label>
+        <input
+          type="text"
+          class="form-control"
+          id="nom"
+          [(ngModel)]="station.nom"
+          name="nom"
+          placeholder="Ex: Station Total"
+          required>
+      </div>
+
+      <!-- Adresse -->
+      <div class="mb-3">
+        <label for="adresse" class="form-label">Adresse *</label>
+        <input
+          type="text"
+          class="form-control"
+          id="adresse"
+          [(ngModel)]="station.adresse"
+          name="adresse"
+          placeholder="Ex: 123 Avenue Hassan II"
+          required>
+      </div>
+
+      <!-- Ville -->
+      <div class="mb-3">
+        <label for="ville" class="form-label">Ville *</label>
+        <input
+          type="text"
+          class="form-control"
+          id="ville"
+          [(ngModel)]="station.ville"
+          name="ville"
+          placeholder="Ex: Tanger"
+          required>
+      </div>
+
+      <!-- Téléphone -->
+      <div class="mb-3">
+        <label for="telephone" class="form-label">Téléphone *</label>
+        <input
+          type="tel"
+          class="form-control"
+          id="telephone"
+          [(ngModel)]="station.telephone"
+          name="telephone"
+          placeholder="Ex: 0522-123456"
+          required>
+      </div>
+
+      <!-- Boutons -->
+      <div class="d-flex gap-2">
+        <button
+          type="submit"
+          [ngClass]="isEditMode ? 'btn-warning' : 'btn-success'"
+          class="btn"
+          [disabled]="!isFormValid()">
+          {{ isEditMode ? '💾 Enregistrer' : '✅ Créer la station' }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="isEditMode ? cancelEdit() : resetForm()">
+          {{ isEditMode ? '❌ Annuler' : '🔄 Réinitialiser' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
